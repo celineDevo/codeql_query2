@@ -16,12 +16,9 @@ jobs:
 
     name: Analyze
     strategy:
+      fail-fast: false
       matrix:
-        include:
-          - language: python
-            build-mode: autobuild
-          - language: go
-            build-mode: autobuild
+        language: ['python','go']
 
     steps:
       - name: Checkout repository
@@ -31,7 +28,6 @@ jobs:
         uses: github/codeql-action/init@v1
         with:
           languages: ${{ matrix.language }}
-          build-mode: ${{ matrix.build-mode }}
             
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v1
